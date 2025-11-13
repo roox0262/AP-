@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interaktif Site</title>
+<style>
+  body { font-family: 'Arial', sans-serif; background: linear-gradient(135deg, #6B73FF, #000DFF); color: #fff; margin:0; padding:0; }
+  .container { max-width: 900px; margin: 50px auto; text-align: center; }
+  h1 { margin-bottom: 40px; }
+  .menu, .api-list { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+  button { padding: 15px 30px; font-size: 16px; border:none; border-radius: 10px; cursor:pointer; background: #fff; color:#000; transition: transform 0.2s, background 0.2s; }
+  button:hover { transform: scale(1.1); background: #f0f0f0; }
+  .api-item { background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; margin: 10px; width: 250px; }
+  .api-buttons { margin-top: 10px; display: flex; justify-content: space-around; }
+  .api-buttons button { padding: 8px 15px; font-size: 14px; }
+  .back-btn { margin-top: 20px; background: #ff5e5e; color:#fff; }
+  .hidden { display:none; }
+  .result { margin-top: 10px; background: rgba(0,0,0,0.3); padding:10px; border-radius:10px; font-size:14px; word-wrap: break-word; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Hoşgeldiniz</h1>
+<div class="menu">
+  <button id="apisBtn">APİLERİMİZ</button>
+  <button id="botBtn">SORGU BOTUMUZ</button>
+  <button id="kurucuBtn">KURUCU</button>
+</div>
+
+<div class="api-list hidden" id="apiList">
+  <div class="api-item">
+    <div>Ad Soyad API</div>
+    <div class="api-buttons">
+      <button onclick="testApi('https://jsonplaceholder.typicode.com/users/1', 'result1')">Test Et</button>
+      <button onclick="copyApi('https://jsonplaceholder.typicode.com/users/1')">Kopyala</button>
+    </div>
+    <div class="result" id="result1"></div>
+  </div>
+  <div class="api-item">
+    <div>Rastgele API</div>
+    <div class="api-buttons">
+      <button onclick="testApi('https://jsonplaceholder.typicode.com/todos/1', 'result2')">Test Et</button>
+      <button onclick="copyApi('https://jsonplaceholder.typicode.com/todos/1')">Kopyala</button>
+    </div>
+    <div class="result" id="result2"></div>
+  </div>
+  <button class="back-btn" onclick="showMenu()">Geri</button>
+</div>
+</div>
+
+<script>
+const menu = document.querySelector('.menu');
+const apiList = document.getElementById('apiList');
+
+document.getElementById('apisBtn').addEventListener('click',()=>{
+  menu.classList.add('hidden');
+  apiList.classList.remove('hidden');
+});
+
+function showMenu(){
+  apiList.classList.add('hidden');
+  menu.classList.remove('hidden');
+}
+
+document.getElementById('kurucuBtn').addEventListener('click',()=>{
+  window.open('https://t.me/kullaniciadi', '_blank');
+});
+
+document.getElementById('botBtn').addEventListener('click',()=>{
+  const botToken = 'YOUR_BOT_TOKEN'; // placeholder
+  const chatId = 'YOUR_CHAT_ID';    // placeholder
+  const message = 'Merhaba, sorgu gönderildi!';
+  fetch(`https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(message)}`)
+    .then(res=>alert('Sorgu botunuza gönderildi!'))
+    .catch(err=>alert('Hata oluştu'));
+});
+
+function testApi(url, resultId){
+  fetch(url)
+    .then(res=>res.json())
+    .then(data=>{
+      document.getElementById(resultId).textContent = JSON.stringify(data, null, 2);
+    })
+    .catch(err=>alert('API testi başarısız'));
+}
+
+function copyApi(url){
+  navigator.clipboard.writeText(url)
+    .then(()=>alert('API URL kopyalandı!'))
+    .catch(()=>alert('Kopyalama başarısız'));
+}
+</script>
+</body>
+</html>
